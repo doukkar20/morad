@@ -1,13 +1,3 @@
-// Initialize AOS animations (guard for CDN failures)
-if (window.AOS) {
-  AOS.init({
-    duration: 900,
-    easing: "ease-out-quart",
-    once: true,
-    offset: 80,
-  });
-}
-
 const translations = {
   ar: {
     page_title: "المفوض القضائي بمكناس | Huissier de Justice",
@@ -117,7 +107,7 @@ const translations = {
     contact_title: "تواصل معنا",
     contact_subtitle: "نحن هنا لخدمتكم والإجابة عن استفساراتكم بسرعة واحترافية.",
     contact_call_title: "اتصال مباشر",
-    contact_call_value: "+212 691-023284",
+    contact_call_value: "+212 691 02 32 84",
     contact_call_btn: "اتصل الآن",
     contact_whatsapp_title: "واتساب",
     contact_whatsapp_value: "رد سريع خلال أوقات العمل",
@@ -130,7 +120,7 @@ const translations = {
     footer_desc: "خدمات قضائية رسمية دقيقة وفق المعايير القانونية المغربية.",
     footer_links_title: "روابط أساسية",
     footer_contact_title: "معلومات التواصل",
-    footer_contact_phone: "+212 691-023284",
+    footer_contact_phone: "+212 691 02 32 84",
     footer_contact_whatsapp: "واتساب متوفر",
     footer_contact_location: "رقم 28 درب الشرفة الدريبة قرب محكمة الأسرة مكناس",
     footer_rights: "© 2026 جميع الحقوق محفوظة.",
@@ -243,7 +233,7 @@ const translations = {
     contact_title: "Contactez-nous",
     contact_subtitle: "Nous sommes à votre écoute pour répondre rapidement et avec professionnalisme.",
     contact_call_title: "Appel direct",
-    contact_call_value: "+212 691-023284",
+    contact_call_value: "+212 691 02 32 84",
     contact_call_btn: "Appeler maintenant",
     contact_whatsapp_title: "WhatsApp",
     contact_whatsapp_value: "Réponse rapide pendant les heures de travail",
@@ -256,7 +246,7 @@ const translations = {
     footer_desc: "Services officiels rigoureux selon les normes juridiques marocaines.",
     footer_links_title: "Liens rapides",
     footer_contact_title: "Contact",
-    footer_contact_phone: "+212 691-023284",
+    footer_contact_phone: "+212 691 02 32 84",
     footer_contact_whatsapp: "WhatsApp disponible",
     footer_contact_location: "رقم 28 درب الشرفة الدريبة قرب محكمة الأسرة مكناس",
     footer_rights: "© 2026 Tous droits réservés",
@@ -369,7 +359,7 @@ const translations = {
     contact_title: "Contact Us",
     contact_subtitle: "We are here to serve you and respond quickly and professionally.",
     contact_call_title: "Direct call",
-    contact_call_value: "+212 691-023284",
+    contact_call_value: "+212 691 02 32 84",
     contact_call_btn: "Call now",
     contact_whatsapp_title: "WhatsApp",
     contact_whatsapp_value: "Fast response during working hours",
@@ -382,7 +372,7 @@ const translations = {
     footer_desc: "Precise official services aligned with Moroccan legal standards.",
     footer_links_title: "Quick Links",
     footer_contact_title: "Contact",
-    footer_contact_phone: "+212 691-023284",
+    footer_contact_phone: "+212 691 02 32 84",
     footer_contact_whatsapp: "WhatsApp available",
     footer_contact_location: "رقم 28 درب الشرفة الدريبة قرب محكمة الأسرة مكناس",
     footer_rights: "© 2026 All rights reserved",
@@ -495,7 +485,7 @@ const translations = {
     contact_title: "Contáctanos",
     contact_subtitle: "Estamos aquí para ayudarte y responder con rapidez y profesionalismo.",
     contact_call_title: "Llamada directa",
-    contact_call_value: "+212 691-023284",
+    contact_call_value: "+212 691 02 32 84",
     contact_call_btn: "Llamar ahora",
     contact_whatsapp_title: "WhatsApp",
     contact_whatsapp_value: "Respuesta rápida en horario laboral",
@@ -508,7 +498,7 @@ const translations = {
     footer_desc: "Servicios oficiales precisos según los estándares legales marroquíes.",
     footer_links_title: "Enlaces rápidos",
     footer_contact_title: "Contacto",
-    footer_contact_phone: "+212 691-023284",
+    footer_contact_phone: "+212 691 02 32 84",
     footer_contact_whatsapp: "WhatsApp disponible",
     footer_contact_location: "رقم 28 درب الشرفة الدريبة قرب محكمة الأسرة مكناس",
     footer_rights: "© 2026 Todos los derechos reservados",
@@ -569,157 +559,106 @@ const setLanguage = (lang) => {
     btn.classList.toggle("active", btn.dataset.lang === lang);
   });
 
-  localStorage.setItem("siteLang", lang);
+  try { localStorage.setItem("siteLang", lang); } catch {}
+  document.querySelectorAll(".lang-switch button").forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang)));
+  document.querySelectorAll("[data-i18n-title]").forEach(el => el.title = translations[lang][el.dataset.i18nTitle] || el.title);
+  document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach(el => el.content = translations[lang].page_title);
+  document.querySelectorAll('meta[property="og:description"], meta[name="twitter:description"]').forEach(el => el.content = translations[lang].meta_description);
+  document.querySelector('meta[property="og:locale"]').content = {ar:"ar_MA",fr:"fr_FR",en:"en_US",es:"es_ES"}[lang];
 };
 
-const initialLang = localStorage.getItem("siteLang") || "ar";
+Object.entries({ar:"انتقل إلى المحتوى",fr:"Aller au contenu",en:"Skip to content",es:"Ir al contenido"}).forEach(([lang,label]) => translations[lang].skip_link = label);
+let initialLang = "ar";
+try { initialLang = localStorage.getItem("siteLang") || "ar"; } catch {}
+Object.entries({
+  ar: { quick_call: 'اتصال', quick_whatsapp: 'واتساب', map_open: 'فتح الاتجاهات في خرائط Google' },
+  fr: { quick_call: 'Appeler', quick_whatsapp: 'WhatsApp', map_open: 'Itinéraire sur Google Maps' },
+  en: { quick_call: 'Call', quick_whatsapp: 'WhatsApp', map_open: 'Directions on Google Maps' },
+  es: { quick_call: 'Llamar', quick_whatsapp: 'WhatsApp', map_open: 'Indicaciones en Google Maps' }
+}).forEach(([lang, labels]) => Object.assign(translations[lang], labels));
+Object.entries({ar:'مكناس',fr:'Meknès',en:'Meknes',es:'Meknes'}).forEach(([lang, city]) => translations[lang].office_city = city);
+Object.entries({
+ ar: {
+  community_label: 'بالدارجة المغربية', community_title: 'تواصل واضح، وقريب منكم',
+  community_note: 'تعليقات توضيحية خيالية، وليست آراء زبناء حقيقيين.',
+  community_quote1: 'عيطت غير نسول على الوثائق، وشرحوا ليا شنو نوجد قبل ما نمشي. هادشي سهل عليا بزاف.',
+  community_quote2: 'أول مرة ندير هاد المسطرة وكنت شوية تالف. الشرح كان واضح وبالدارجة، فهمت شنو خاصني ندير.',
+  community_quote3: 'تواصلت معاهم فالواتساب باش نحدد موعد. كنتمنى غير يكون العنوان موضح مزيان باش نوصل بلا ما نتلف.',
+  community_caption1: 'مثال توضيحي · تجهيز الملف', community_caption2: 'مثال توضيحي · تتبع الإجراءات', community_caption3: 'مثال توضيحي · حجز موعد'
+ },
+ fr: {
+  community_label: 'Un échange de proximité', community_title: 'Des mots simples, un contact direct',
+  community_note: 'Commentaires fictifs à titre illustratif. Il ne s’agit pas de témoignages de clients.',
+  community_quote1: 'J’ai appelé pour les documents à apporter. On m’a expliqué quoi préparer avant de venir, ça m’a bien aidé.',
+  community_quote2: 'C’était ma première démarche et j’étais un peu perdu. Les explications en darija m’ont permis de comprendre quoi faire.',
+  community_quote3: 'J’ai pris contact sur WhatsApp pour un rendez-vous. Une adresse bien détaillée aiderait à trouver le bureau sans se perdre.',
+  community_caption1: 'Exemple fictif · Préparer son dossier', community_caption2: 'Exemple fictif · Suivre la procédure', community_caption3: 'Exemple fictif · Prendre rendez-vous'
+ },
+ en: {
+  community_label: 'A local conversation', community_title: 'Clear words. A personal connection.',
+  community_note: 'Fictional illustrative comments, not testimonials from real clients.',
+  community_quote1: 'I called to ask which documents to bring. Having that explained before visiting made things much easier.',
+  community_quote2: 'This was my first time dealing with the procedure, and I felt a bit lost. The explanation in Darija helped me understand what to do.',
+  community_quote3: 'I contacted the office on WhatsApp to arrange a visit. More detailed directions would help me find the office without getting lost.',
+  community_caption1: 'Fictional example · Preparing a file', community_caption2: 'Fictional example · Following a procedure', community_caption3: 'Fictional example · Booking a visit'
+ },
+ es: {
+  community_label: 'Una conversación cercana', community_title: 'Palabras claras, contacto directo',
+  community_note: 'Comentarios ficticios e ilustrativos; no son testimonios de clientes reales.',
+  community_quote1: 'Llamé para preguntar qué documentos llevar. Saber qué preparar antes de ir me facilitó mucho las cosas.',
+  community_quote2: 'Era la primera vez que hacía este trámite y estaba algo perdido. La explicación en darija me ayudó a entender qué hacer.',
+  community_quote3: 'Contacté por WhatsApp para concertar una visita. Unas indicaciones más detalladas ayudarían a encontrar la oficina sin perderse.',
+  community_caption1: 'Ejemplo ficticio · Preparar el expediente', community_caption2: 'Ejemplo ficticio · Seguir el procedimiento', community_caption3: 'Ejemplo ficticio · Pedir cita'
+ }
+}).forEach(([lang, labels]) => Object.assign(translations[lang], labels));
 setLanguage(initialLang);
 
-// Page load animation
-window.addEventListener("load", () => {
-  const loader = document.getElementById("page-loader");
-  if (loader) {
-    loader.classList.add("hidden");
-  }
-});
-
-// Language switcher
-document.querySelectorAll(".lang-switch button").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    setLanguage(btn.dataset.lang);
-  });
-});
-
-// Mobile navigation toggle
-const menuToggle = document.querySelector(".menu-toggle");
-const mobileNav = document.getElementById("mobile-nav");
-
-if (menuToggle && mobileNav) {
-  menuToggle.addEventListener("click", () => {
-    const isOpen = mobileNav.classList.toggle("open");
-    mobileNav.setAttribute("aria-hidden", String(!isOpen));
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  mobileNav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      mobileNav.classList.remove("open");
-      mobileNav.setAttribute("aria-hidden", "true");
-      menuToggle.setAttribute("aria-expanded", "false");
-    });
-  });
+// Language, navigation, and progressive enhancement.
+document.querySelectorAll('.lang-switch button').forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
+const menuToggle = document.querySelector('.menu-toggle');
+const mobileNav = document.querySelector('.mobile-nav');
+function closeMenu() { mobileNav.classList.remove('open'); mobileNav.setAttribute('aria-hidden','true'); menuToggle.setAttribute('aria-expanded','false'); }
+menuToggle.addEventListener('click', () => { const open = mobileNav.classList.toggle('open'); mobileNav.setAttribute('aria-hidden',String(!open)); menuToggle.setAttribute('aria-expanded',String(open)); });
+mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+document.addEventListener('keydown', event => { if(event.key === 'Escape' && mobileNav.classList.contains('open')) { closeMenu(); menuToggle.focus(); } });
+window.matchMedia('(min-width:901px)').addEventListener('change', event => { if(event.matches) closeMenu(); });
+const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const slides = [...document.querySelectorAll('.slide')];
+const dots = [...document.querySelectorAll('.dot')];
+const slider = document.querySelector('.slider');
+let currentSlide = 0, timer, paused = false;
+function showSlide(index) { currentSlide = index; slides.forEach((slide,i) => { slide.classList.toggle('active',i===index); slide.setAttribute('aria-hidden',String(i!==index)); }); dots.forEach((dot,i) => { dot.classList.toggle('active',i===index); dot.setAttribute('aria-pressed',String(i===index)); }); }
+const pauseButton = document.createElement('button');
+pauseButton.className = 'slider-pause'; pauseButton.type = 'button';
+const pauseLabels = {ar:['إيقاف العرض التلقائي','تشغيل العرض التلقائي'],fr:['Suspendre le diaporama','Reprendre le diaporama'],en:['Pause slideshow','Play slideshow'],es:['Pausar presentación','Reanudar presentación']};
+function updatePause() { pauseButton.textContent = paused ? '\u25B6' : '\u2161'; pauseButton.setAttribute('aria-label',pauseLabels[document.documentElement.lang][paused ? 1 : 0]); pauseButton.setAttribute('aria-pressed',String(paused)); }
+function schedule() {
+ clearInterval(timer);
+ const stopped = paused || motion.matches || document.hidden || slider.matches(':hover') || slider.contains(document.activeElement);
+ slider.classList.toggle('is-paused', stopped);
+ if (!stopped) timer = setInterval(() => showSlide((currentSlide+1)%slides.length),6000);
 }
-
-// Simple slider
-const slides = document.querySelectorAll(".slide");
-const dots = document.querySelectorAll(".dot");
-let currentSlide = 0;
-
-const showSlide = (index) => {
-  slides.forEach((slide, i) => {
-    slide.classList.toggle("active", i === index);
-  });
-  dots.forEach((dot, i) => {
-    dot.classList.toggle("active", i === index);
-  });
-  currentSlide = index;
-};
-
-if (slides.length && dots.length) {
-  dots.forEach((dot, index) => {
-    dot.addEventListener("click", () => showSlide(index));
-  });
-
-  setInterval(() => {
-    const nextIndex = (currentSlide + 1) % slides.length;
-    showSlide(nextIndex);
-  }, 5000);
+slider.querySelector('.slider-controls').append(pauseButton);
+pauseButton.addEventListener('click', () => { paused=!paused; updatePause(); schedule(); });
+dots.forEach((dot,i) => dot.addEventListener('click', () => { showSlide(i); schedule(); }));
+slider.addEventListener('mouseenter', schedule); slider.addEventListener('mouseleave',schedule);
+slider.addEventListener('focusin', schedule); slider.addEventListener('focusout', () => setTimeout(schedule,0));
+document.addEventListener('visibilitychange',schedule); motion.addEventListener('change',schedule);
+new MutationObserver(updatePause).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+showSlide(0); updatePause(); schedule();
+const header = document.querySelector('.site-header');
+const progress = document.querySelector('.scroll-progress');
+function updateScroll() { header.classList.toggle('scrolled',window.scrollY>30); const distance=document.documentElement.scrollHeight-window.innerHeight; progress.style.transform='scaleX('+(distance>0 ? window.scrollY/distance : 0)+')'; }
+window.addEventListener('scroll',updateScroll,{passive:true}); window.addEventListener('resize',updateScroll); updateScroll();
+if('IntersectionObserver' in window) {
+ document.querySelectorAll('.feature-grid,.service-grid,.domain-grid,.community-grid').forEach(grid => {
+   [...grid.children].forEach((element, index) => element.style.setProperty('--reveal-delay', `${(index % 3) * 70}ms`));
+ });
+ const reveal = new IntersectionObserver(entries => entries.forEach(entry => { if(entry.isIntersecting) { entry.target.classList.add('is-visible'); reveal.unobserve(entry.target); } }),{threshold:.08});
+ if(!motion.matches) document.querySelectorAll('.section-head,.feature-grid article,.about-card,.about-panel,.card,.domain-card,.community-card,.contact-info,.map').forEach(el => { el.classList.add('reveal-ready'); reveal.observe(el); });
+ const sections = new IntersectionObserver(entries => entries.forEach(entry => { if(entry.isIntersecting) document.querySelectorAll('.nav a').forEach(link => { const active=link.hash==='#'+entry.target.id; link.classList.toggle('active',active); if(active) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current'); }); }),{rootMargin:'-20% 0px -55% 0px'});
+ document.querySelectorAll('section[id]').forEach(section => sections.observe(section));
 }
-
-// Smooth scroll for navigation links
-document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-  anchor.addEventListener("click", function (e) {
-    e.preventDefault();
-    const target = document.querySelector(this.getAttribute("href"));
-    if (target) {
-      const headerOffset = 80;
-      const elementPosition = target.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth",
-      });
-    }
-  });
+motion.addEventListener('change', event => {
+ if (event.matches) document.querySelectorAll('.reveal-ready').forEach(element => element.classList.add('is-visible'));
 });
-
-// Header scroll effect
-let lastScroll = 0;
-const header = document.querySelector(".site-header");
-
-window.addEventListener("scroll", () => {
-  const currentScroll = window.pageYOffset;
-
-  if (currentScroll > 100) {
-    header.classList.add("scrolled");
-  } else {
-    header.classList.remove("scrolled");
-  }
-
-  lastScroll = currentScroll;
-});
-
-// Intersection Observer for fade-in animations
-const observerOptions = {
-  threshold: 0.1,
-  rootMargin: "0px 0px -50px 0px",
-};
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.style.opacity = "1";
-      entry.target.style.transform = "translateY(0)";
-    }
-  });
-}, observerOptions);
-
-// Observe all animated elements
-document.querySelectorAll(".card, .feature-grid article, .domain-card, .faq-item, .contact-card").forEach((el) => {
-  observer.observe(el);
-});
-
-// Smooth icon animations on scroll
-const iconObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      const icon = entry.target.querySelector(".card-icon, .icon, .domain-icon");
-      if (icon) {
-        icon.style.animation = "scaleIn 0.5s ease-out";
-      }
-    }
-  });
-}, { threshold: 0.2 });
-
-document.querySelectorAll(".card, .feature-grid article, .domain-card").forEach((el) => {
-  iconObserver.observe(el);
-});
-
-// Optional: subtle icon hover animation for all icons in cards
-const interactiveCards = document.querySelectorAll(".card, .feature-grid article, .contact-card, .domain-card");
-interactiveCards.forEach((card) => {
-  card.addEventListener("mouseenter", () => {
-    const icon = card.querySelector("i, svg");
-    if (icon) {
-      icon.style.transform = "scale(1.08)";
-    }
-  });
-  card.addEventListener("mouseleave", () => {
-    const icon = card.querySelector("i, svg");
-    if (icon) {
-      icon.style.transform = "";
-    }
-  });
-});
-

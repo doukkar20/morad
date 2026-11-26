@@ -7,7 +7,7 @@
   <meta name="keywords" content="مفوض قضائي, مكناس, Huissier de Justice, تبليغ قضائي, تنفيذ أحكام, معاينات قانونية, محاضر رسمية, مكناس المغرب" />
   <meta name="author" content="الأستاذ مراد بنمسعود - مفوض قضائي بمكناس" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="theme-color" content="#d4af37" />
+  <meta name="theme-color" content="#101010" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -22,7 +22,12 @@
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="es_ES" />
   
+  <meta property="og:image" content="https://huissier-meknes.ma/social-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Morad Benmassaoud — Huissier de Justice à Meknès" />
   <!-- Twitter -->
+  <meta name="twitter:image" content="https://huissier-meknes.ma/social-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="المفوض القضائي بمكناس | Huissier de Justice" />
   <meta name="twitter:description" content="موقع رسمي لمفوض قضائي (Huissier de Justice) بمكناس - خدمات تبليغ، تنفيذ، ومعاينات قانونية." />
@@ -31,8 +36,8 @@
   <link rel="canonical" href="https://huissier-meknes.ma/" />
   
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="icon" type="image/png" href="logo-icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="logo-icon.png" />
   
   <!-- Performance -->
   <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
@@ -51,6 +56,8 @@
     "alternateName": "Huissier de Justice à Meknès",
     "description": "مكتب مفوض قضائي متخصص في التبليغ القضائي، تنفيذ الأحكام، المعاينات القانونية، وإعداد المحاضر الرسمية",
     "url": "https://huissier-meknes.ma/",
+    "image": "https://huissier-meknes.ma/social-preview.png",
+    "logo": "https://huissier-meknes.ma/logo-refined.webp",
     "telephone": "+212691023284",
     "address": {
       "@type": "PostalAddress",
@@ -58,11 +65,6 @@
       "addressLocality": "مكناس",
       "addressRegion": "مكناس",
       "addressCountry": "MA"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": "33.8951",
-      "longitude": "-5.5547"
     },
     "areaServed": {
       "@type": "City",
@@ -83,9 +85,6 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" referrerpolicy="no-referrer" />
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
 
-  <!-- AOS Animations -->
-  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
-
   <link rel="stylesheet" href="styles.css" />
 
   <noscript>
@@ -95,6 +94,8 @@
   </noscript>
 </head>
 <body>
+  <a class="skip-link" href="#home" data-i18n="skip_link">انتقل إلى المحتوى</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <!-- Page Loader -->
   <div id="page-loader" aria-hidden="true">
     <div class="loader-card">
@@ -106,25 +107,25 @@
   <!-- Floating Action Buttons -->
   <div class="fab">
     <a class="fab-btn call" href="tel:+212691023284" aria-label="اتصال هاتفي" data-i18n-aria="aria_call">
-      <i class="fa-solid fa-phone"></i>
+      <i class="fa-solid fa-phone" aria-hidden="true"></i><span data-i18n="quick_call">اتصال</span>
     </a>
     <a class="fab-btn whatsapp" href="https://wa.me/212691023284" aria-label="واتساب" data-i18n-aria="aria_whatsapp">
-      <i class="fa-brands fa-whatsapp"></i>
+      <i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span data-i18n="quick_whatsapp">واتساب</span>
     </a>
   </div>
 
   <!-- Header -->
   <header class="site-header">
     <div class="container nav-wrap">
-      <div class="brand">
+      <a class="brand" href="#home" aria-label="Morad Benmassaoud">
         <div class="brand-logo" aria-hidden="true">
-          <img src="logo.png" alt="شعار المكتب" data-i18n-alt="logo_alt" />
+          <img src="logo-refined.webp" width="100" height="100" alt="شعار المكتب" data-i18n-alt="logo_alt" />
         </div>
         <div class="brand-text">
           <span data-i18n="brand_name">المفوض القضائي بمكناس</span>
           <small data-i18n="brand_subtitle">Huissier de Justice</small>
         </div>
-      </div>
+      </a>
 
       <nav class="nav">
         <a href="#home"><i class="fa-solid fa-house"></i><span data-i18n="nav_home">الرئيسية</span></a>
@@ -156,7 +157,8 @@
   </header>
 
   <!-- Hero -->
-  <main id="home" class="hero">
+  <main>
+  <section id="home" class="hero">
     <div class="container hero-grid">
       <div class="hero-content" data-aos="fade-up">
         <div class="badge">
@@ -169,9 +171,9 @@
           المعاينات القانونية، وإعداد المحاضر الرسمية وفق أعلى معايير الدقة والسرية.
         </p>
         <div class="hero-actions">
-          <a class="btn primary" href="tel:+212691023284">
-            <i class="fa-solid fa-phone"></i>
-            <span data-i18n="hero_call_btn">اتصال مباشر</span>
+          <a class="btn primary phone-action" href="tel:+212691023284">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+            <span class="phone-action-copy"><span data-i18n="hero_call_btn">اتصال مباشر</span><b class="phone-number" dir="ltr">+212 691 02 32 84</b></span>
           </a>
           <a class="btn outline" href="https://wa.me/212691023284">
             <i class="fa-brands fa-whatsapp"></i>
@@ -183,9 +185,10 @@
           <div><i class="material-icons">lock</i><span data-i18n="trust_confidential">سرية تامة</span></div>
           <div><i class="material-icons">gavel</i><span data-i18n="trust_expertise">خبرة قضائية</span></div>
         </div>
+        <a class="hero-scroll" href="#services"><span data-i18n="nav_services">الخدمات</span><span aria-hidden="true">↓</span></a>
       </div>
 
-      <div class="hero-media" data-aos="fade-left">
+      <div class="hero-media">
         <div class="slider" aria-label="معرض الخدمات" data-i18n-aria="slider_label">
           <div class="slide active" style="background-image: url('slider.png');">
             <div class="slide-overlay"></div>
@@ -227,7 +230,7 @@
               <p data-i18n="slide5_desc">استقبال وتتبع الملفات في بيئة عمل احترافية.</p>
             </div>
           </div>
-          <div class="slider-controls" role="tablist" aria-label="التحكم في الشرائح" data-i18n-aria="slider_controls">
+          <div class="slider-controls" role="group" aria-label="التحكم في الشرائح" data-i18n-aria="slider_controls">
             <button class="dot active" type="button" aria-label="الشريحة الأولى" data-i18n-aria="slide_dot1"></button>
             <button class="dot" type="button" aria-label="الشريحة الثانية" data-i18n-aria="slide_dot2"></button>
             <button class="dot" type="button" aria-label="الشريحة الثالثة" data-i18n-aria="slide_dot3"></button>
@@ -237,7 +240,7 @@
         </div>
       </div>
     </div>
-  </main>
+  </section>
 
   <!-- Features -->
   <section class="features">
@@ -412,6 +415,34 @@
     </div>
   </section>
 
+  <section id="community" class="community" aria-labelledby="community-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="community-label" data-i18n="community_label">بالدارجة المغربية</span>
+        <h2 id="community-title" data-i18n="community_title">تواصل واضح، وقريب منكم</h2>
+        <p data-i18n="community_note">تعليقات توضيحية خيالية، وليست آراء زبناء حقيقيين.</p>
+      </div>
+      <div class="community-grid">
+        <figure class="community-card">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <blockquote data-i18n="community_quote1">عيطت غير نسول على الوثائق، وشرحوا ليا شنو نوجد قبل ما نمشي. هادشي سهل عليا بزاف.</blockquote>
+          <figcaption><span class="comment-index" aria-hidden="true">01</span><span data-i18n="community_caption1">مثال توضيحي · تجهيز الملف</span></figcaption>
+        </figure>
+        <figure class="community-card">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <blockquote data-i18n="community_quote2">أول مرة ندير هاد المسطرة وكنت شوية تالف. الشرح كان واضح وبالدارجة، فهمت شنو خاصني ندير.</blockquote>
+          <figcaption><span class="comment-index" aria-hidden="true">02</span><span data-i18n="community_caption2">مثال توضيحي · تتبع الإجراءات</span></figcaption>
+        </figure>
+        <figure class="community-card">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <blockquote data-i18n="community_quote3">تواصلت معاهم فالواتساب باش نحدد موعد. كنتمنى غير يكون العنوان موضح مزيان باش نوصل بلا ما نتلف.</blockquote>
+          <figcaption><span class="comment-index" aria-hidden="true">03</span><span data-i18n="community_caption3">مثال توضيحي · حجز موعد</span></figcaption>
+        </figure>
+      </div>
+      <a class="community-contact" href="#contact"><span data-i18n="nav_contact">اتصل بنا</span><span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section id="faq" class="faq">
     <div class="container">
@@ -420,34 +451,34 @@
         <p data-i18n="faq_subtitle">إجابات واضحة لأسئلة متكررة حول خدمات المفوض القضائي.</p>
       </div>
       <div class="faq-grid">
-        <div class="faq-item" data-aos="fade-up" data-aos-delay="50">
-          <div class="faq-title">
+        <details class="faq-item" data-aos="fade-up" data-aos-delay="50">
+          <summary class="faq-title">
             <i class="fa-solid fa-circle-question"></i>
             <span data-i18n="faq_q1">ما هو دور المفوض القضائي؟</span>
-          </div>
+          </summary>
           <p data-i18n="faq_a1">هو مكلف بالتبليغ والتنفيذ والمعاينات وإعداد المحاضر وفق القانون.</p>
-        </div>
-        <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
-          <div class="faq-title">
+        </details>
+        <details class="faq-item" data-aos="fade-up" data-aos-delay="100">
+          <summary class="faq-title">
             <i class="fa-solid fa-scale-balanced"></i>
             <span data-i18n="faq_q2">هل يمكنني طلب استشارة قانونية؟</span>
-          </div>
+          </summary>
           <p data-i18n="faq_a2">نوفر إرشادًا إجرائيًا عامًا فقط، دون تقديم أي ضمانات قانونية.</p>
-        </div>
-        <div class="faq-item" data-aos="fade-up" data-aos-delay="150">
-          <div class="faq-title">
+        </details>
+        <details class="faq-item" data-aos="fade-up" data-aos-delay="150">
+          <summary class="faq-title">
             <i class="fa-solid fa-clock"></i>
             <span data-i18n="faq_q3">كيف يتم تحديد الآجال؟</span>
-          </div>
+          </summary>
           <p data-i18n="faq_a3">نلتزم بالآجال المنصوص عليها قانونيًا ونوضحها للعميل عند التواصل.</p>
-        </div>
-        <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
-          <div class="faq-title">
+        </details>
+        <details class="faq-item" data-aos="fade-up" data-aos-delay="200">
+          <summary class="faq-title">
             <i class="fa-solid fa-phone-volume"></i>
             <span data-i18n="faq_q4">كيف أحجز موعدًا؟</span>
-          </div>
+          </summary>
           <p data-i18n="faq_a4">الحجز والتواصل يتمان فقط عبر الهاتف أو واتساب.</p>
-        </div>
+        </details>
       </div>
     </div>
   </section>
@@ -464,7 +495,7 @@
             <i class="fa-solid fa-phone"></i>
             <div>
               <strong data-i18n="contact_call_title">اتصال مباشر</strong>
-              <span data-i18n="contact_call_value">+212 691-023284</span>
+              <a class="phone-number contact-number" dir="ltr" href="tel:+212691023284">+212 691 02 32 84</a>
             </div>
             <a class="btn small" href="tel:+212691023284" data-i18n="contact_call_btn">اتصل الآن</a>
           </div>
@@ -493,22 +524,25 @@
       </div>
 
       <div class="map" data-aos="fade-left">
-        <iframe
-          title="خريطة مكناس"
-          data-i18n-title="map_title"
-          src="https://www.google.com/maps?q=%D8%B1%D9%82%D9%85%2028%20%D8%AF%D8%B1%D8%A8%20%D8%A7%D9%84%D8%B4%D8%B1%D9%81%D8%A9%20%D8%A7%D9%84%D8%AF%D8%B1%D9%8A%D8%A8%D8%A9%20%D9%82%D8%B1%D8%A8%20%D9%85%D8%AD%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%B1%D8%A9%20%D9%85%D9%83%D9%86%D8%A7%D8%B3&output=embed"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="office-location">
+          <span class="office-label" data-i18n="contact_address_title">Address</span>
+          <h3 data-i18n="office_city">Meknes</h3>
+          <p data-i18n="contact_address_value">28 Derb Chorfa Driba, Meknes</p>
+          <span class="office-landmark" data-i18n="contact_address_tag">Near the Family Court</span>
+        </div>
+        <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=28%20Derb%20Chorfa%20Driba%20Meknes" target="_blank" rel="noopener noreferrer"><span data-i18n="map_open">فتح الاتجاهات في خرائط Google</span><span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
+
+  </main>
 
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer-grid">
       <div>
         <div class="footer-brand">
-          <img src="logo.png" alt="شعار المكتب" data-i18n-alt="logo_alt" />
+          <img src="logo-refined.webp" width="100" height="100" alt="شعار المكتب" data-i18n-alt="logo_alt" />
           <span data-i18n="brand_name">المفوض القضائي بمكناس</span>
         </div>
         <p data-i18n="footer_desc">خدمات رسمية دقيقة وفق المعايير القانونية المغربية.</p>
@@ -523,8 +557,8 @@
       </div>
       <div>
         <h4 data-i18n="footer_contact_title">تواصل</h4>
-        <div class="footer-contact"><i class="fa-solid fa-phone"></i> <span data-i18n="footer_contact_phone">+212 691-023284</span></div>
-        <div class="footer-contact"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="footer_contact_whatsapp">واتساب متاح</span></div>
+        <div class="footer-contact"><a href="tel:+212691023284" data-i18n="footer_contact_phone">+212 691-023284</a></div>
+        <div class="footer-contact"><a href="https://wa.me/212691023284" data-i18n="footer_contact_whatsapp">واتساب متاح</a></div>
         <div class="footer-contact"><i class="fa-solid fa-location-dot"></i> <span data-i18n="footer_contact_location">رقم 28 درب الشرفة الدريبة قرب محكمة الأسرة مكناس</span></div>
       </div>
     </div>
@@ -533,7 +567,7 @@
     </div>
   </footer>
 
-  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
+
